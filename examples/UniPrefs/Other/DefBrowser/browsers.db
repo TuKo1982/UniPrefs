@@ -1,0 +1,151 @@
+; DefBrowser - known web browsers
+;
+; One [Name] block per browser. DefBrowser looks for each Find path (relative,
+; '|' separated) at the root of every mounted disk; the first file found is
+; the browser. A copy of this file in PROGDIR: (DefBrowser.db) replaces the
+; built-in list, so a browser can be added without recompiling.
+;
+; Keys
+;   Find     relative path(s) of the executable
+;   Args     command line after the executable when OpenURL starts it
+;   Port     ARexx port (empty: the browser has none; OpenURL then always
+;            starts a new copy)
+;   Show, ToFront, Open, OpenNew
+;            ARexx commands OpenURL sends when the browser is running
+;   FileURL  how a local file is given: triple = file:///Vol:dir/f,
+;            localhost = file://localhost/Vol:dir/f, path = Vol:dir/f
+;
+; Clean (cache, cookies, history, passwords)
+;   Cache, Cookies, History, Passwords
+;            what the Clean window and DefBrowser CLEARALL delete, '|'
+;            separated: "name" = a file (or a drawer with all it holds),
+;            "name/" = everything inside the drawer, "dir/pattern" = the
+;            matching objects of dir. Relative names start in the browser's
+;            drawer, as does PROGDIR:. A drawer is never emptied when it is
+;            a volume root or holds the browser.
+;   Keep     never deleted, even inside a cleaned drawer
+;   Prefs    reader of the browser's own preferences, giving %c (the cache
+;            drawer) and %k (the cookie files): IBrowse, AWeb, NetSurf,
+;            Amelinium. An entry whose value is unknown is left out.
+;   CacheDir %c when the preferences give none
+;
+; Checked on AmigaOS 3.9 (2026-11-22): IBrowse 3.0a, AWeb 3.6b8 (port AWEB.1),
+; NetSurf 3.11 MUI and Amelinium 1.8.2 (plain path only); Tachyon 0.10.0-alfa
+; (2026-11-27).
+
+[IBrowse]
+Find    = Network/IBrowse/IBrowse|Internet/IBrowse/IBrowse|IBrowse/IBrowse
+Args    = "%u"
+Port    = IBROWSE
+Show    = SHOW
+ToFront = SCREENTOFRONT
+Open    = GOTOURL "%u"
+OpenNew = NEWWINDOW "%u"
+FileURL = triple
+; IBrowse 3.0a: cache drawer in IBrowse.prefs; Cookies, GlobalHistory and
+; Passwords are next to the program (2026-11-22).
+Prefs    = IBrowse
+CacheDir = Cache
+Cache    = %c/tree#?|%c/databases
+Cookies  = Cookies
+History  = GlobalHistory
+Passwords = Passwords
+
+; ToFront: SCREENTOFRONT does not raise AWeb's window on the Workbench
+; screen, WINDOWTOFRONT does (AWeb 3.6b8, 2026-11-22).
+[AWeb]
+Find    = Network/AWeb_APL/AWeb|Network/AWeb/AWeb|Internet/AWeb/AWeb|AWeb/AWeb|AWeb_APL/AWeb
+Args    = "%u"
+Port    = AWEB.1
+Show    = ICONIFY SHOW
+ToFront = WINDOWTOFRONT
+Open    = OPEN "%u"
+OpenNew = NEW "%u"
+FileURL = triple
+; AWeb 3.6b8: cache drawer from its settings (AWeb:Cache, or T: when that
+; drawer is missing), cookies in AWCK there; no history file; site logins in
+; AWeb:AWeb.auth (2026-11-22).
+Prefs    = AWeb
+Cache    = %c/AWCD#?|%c/AWCR|%c/AWCU
+Cookies  = %c/AWCK
+Passwords = AWeb:AWeb.auth
+
+; The MUI build of NetSurf 3.11 has no ARexx port; other builds use NETSURF.
+; A port that does not exist only makes OpenURL start the browser.
+[NetSurf]
+Find    = Network/NetSurf/NetSurf|Internet/NetSurf/NetSurf|NetSurf/NetSurf
+Args    = "%u"
+Port    = NETSURF
+Show    =
+ToFront = TOFRONT
+Open    = OPEN "%u"
+OpenNew = OPEN "%u" NEW
+FileURL = triple
+; NetSurf 3.11 MUI: cache_dir, cookie_file and cookie_jar in Resources/Options;
+; no history file, no saved passwords (2026-11-22).
+Prefs    = NetSurf
+CacheDir = Resources/Cache
+Cache    = %c/
+Cookies  = %k|Resources/Cookies
+
+[Amelinium]
+Find    = Network/Amelinium/Amelinium|Internet/Amelinium/Amelinium|Amelinium/Amelinium
+Args    = "%u"
+Port    =
+FileURL = path
+; Amelinium 1.8.2: cache_dir in cache/prefs.txt. Keep = what its own
+; "Clear cache" keeps (2026-11-22).
+Prefs    = Amelinium
+CacheDir = cache
+Cache    = %c/
+Keep     = cache/prefs.txt|cache/version
+Cookies  = cookies/
+History  = cache/history.txt|cache/downloads.txt
+Passwords = passwords/
+
+; AmiFire 0.9.395 (2026-11-22): web addresses on the command line work; files
+; from disk given on the command line were refused in every form ("Files from
+; disk can only be opened from the address bar"). Check again with newer versions.
+[AmiFire]
+Find    = Network/AmiFire/AmiFire|Internet/AmiFire/AmiFire|AmiFire/AmiFire
+Args    = "%u"
+Port    =
+FileURL = triple
+; AmiFire 0.9.395: fixed drawers, ENVARC:AmiFire.prefs has no paths (2026-11-22).
+Cache    = Cache/
+Cookies  = User/Cookies.txt|User/LocalStorage.txt
+History  = User/History.txt|User/Downloads.txt
+Passwords = User/Passwords.vault|Passwords.vault
+
+; Voyager: values from OpenURL's own list, not checked on hardware.
+[Voyager]
+Find    = Network/Voyager/V|Internet/Voyager/V|Voyager/V
+Args    = "%u"
+Port    = VOYAGER
+Show    = SHOW
+ToFront = SCREENTOFRONT
+Open    = OPENURL "%u"
+OpenNew = OPENURL "%u" NEWWIN
+FileURL = localhost
+
+; Tachyon 0.10.0-alfa (2026-11-27): ARexx port TACHYON takes only "open <url>"
+; (any case, quoted or not; same window); nothing there raises the window
+; (TACHYON.1 is MUI's port with the standard commands only). Started again
+; while running it opens a second copy. Web addresses, file:///Vol:dir/f
+; (%20), file://localhost/... and plain paths all work, on the command line
+; and through the port.
+[Tachyon]
+Find    = Network/Tachyon/Tachyon|Internet/Tachyon/Tachyon|Tachyon/Tachyon
+Args    = "%u"
+Port    = TACHYON
+Show    =
+ToFront =
+Open    = OPEN "%u"
+OpenNew = OPEN "%u"
+FileURL = triple
+; Tachyon 0.10.0-alfa: everything next to the program; no disk cache and no
+; saved passwords seen. Tachyon.cookies and Tachyon.historial were written
+; while browsing; Tachyon.almacen (pages' local storage) and
+; Tachyon.descargas (downloads list) are the program's own names for the rest.
+Cookies  = Tachyon.cookies|Tachyon.almacen
+History  = Tachyon.historial|Tachyon.descargas

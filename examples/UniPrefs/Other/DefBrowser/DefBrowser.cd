@@ -1,0 +1,183 @@
+; DefBrowser catalog description (English built in).
+; \n = new line. Keep %s / %ld in the same order in translations.
+;
+MSG_WINDOW_TITLE (0//)
+DefBrowser
+;
+MSG_INTRO (//)
+Choose the web browser that opens links and HTML files.
+;
+MSG_COL_BROWSER (//)
+Browser
+;
+MSG_COL_PROGRAM (//)
+Program
+;
+MSG_COL_STATE (//)
+State
+;
+MSG_DEFAULT (//)
+default
+;
+MSG_ADD (//)
+_Add...
+;
+MSG_TEST (//)
+_Test
+;
+MSG_RESCAN (//)
+_Rescan
+;
+MSG_GROUP_USE (//)
+Open with the chosen browser
+;
+MSG_USE_ICONS (//)
+HTML file icons (DefIcons)
+;
+MSG_USE_MIME (//)
+MIME type text/html
+;
+MSG_SAVE (//)
+_Save
+;
+MSG_USE (//)
+_Use
+;
+MSG_CANCEL (//)
+_Cancel
+;
+MSG_MENU_PROJECT (//)
+Project
+;
+MSG_MENU_RESTORE (//)
+Restore original files...
+;
+MSG_MENU_ABOUT (//)
+About...
+;
+MSG_MENU_QUIT (//)
+Quit
+;
+MSG_ST_OK (//)
+OK
+;
+MSG_ST_OPENS_WITH (//)
+now: %s
+;
+MSG_ST_MISSING (//)
+not found
+;
+MSG_ADD_TITLE (//)
+Choose a web browser program
+;
+MSG_ERR_NOSELECT (//)
+Select a browser in the list first.
+;
+MSG_ERR_OPENURL (//)
+openurl.library 7 or newer is needed.
+;
+MSG_ERR_WRITE (//)
+Could not write\n%s
+;
+MSG_DONE_SAVE (//)
+%s is now the default browser.
+;
+MSG_DONE_USE (//)
+%s is the default browser until the next reboot.
+;
+MSG_RESTORE_ASK (//)
+Put back the files as they were before\nDefBrowser first changed them?
+;
+MSG_RESTORE_DONE (//)
+%ld file(s) restored.
+;
+MSG_RESTORE_PARTIAL (//)
+%ld file(s) restored, %ld still in use:\nthey are kept, choose Restore again.
+;
+MSG_RESTORE_NONE (//)
+No saved original files.
+;
+MSG_ABOUT (//)
+\33cDefBrowser 1.4 (29.11.2026)\n\nChooses the default web browser of\nOpenURL, DefIcons and MIME.\n\nFiles are shown by C:OpenBrowser.
+;
+MSG_OK (//)
+_OK
+;
+MSG_OK_CANCEL (//)
+_OK|_Cancel
+;
+MSG_CLEAN (//)
+C_lean...
+;
+MSG_MENU_CLEANALL (//)
+Clean all browsers...
+;
+MSG_CLEAN_TITLE (//)
+Clean %s
+;
+MSG_CLEAN_INTRO (//)
+Delete what %s keeps on disk:
+;
+MSG_CLEAN_CACHE (//)
+Cache
+;
+MSG_CLEAN_COOKIES (//)
+Cookies
+;
+MSG_CLEAN_HISTORY (//)
+History
+;
+MSG_CLEAN_PASSWORDS (//)
+Passwords
+;
+MSG_CLEAN_SIZE (//)
+%ld file(s), %ld KB
+;
+MSG_CLEAN_EMPTY (//)
+nothing to delete
+;
+MSG_CLEAN_UNKNOWN (//)
+not known for this browser
+;
+MSG_CLEAN_DO (//)
+_Delete
+;
+MSG_CLEAN_NODB (//)
+DefBrowser does not know where %s keeps\nits cache, cookies, history and passwords.
+;
+MSG_CLEAN_RUNNING (//)
+Quit %s first:\nit writes these files again when it quits.
+;
+MSG_CLEAN_DONE (//)
+%ld file(s) deleted (%ld KB).
+;
+MSG_CLEAN_FAILED (//)
+%ld file(s) deleted (%ld KB),\n%ld could not be deleted.
+;
+MSG_CLEANALL_ASK (//)
+Delete the cache, cookies, history and saved\npasswords of every browser found?
+;
+MSG_CLI_DONE (//)
+%s: %ld file(s) deleted (%ld KB)\n
+;
+MSG_CLI_FAILED (//)
+%s: %ld file(s) deleted (%ld KB), %ld could not be deleted\n
+;
+MSG_CLI_RUNNING (//)
+%s: running, not cleaned (quit it first)\n
+;
+MSG_CLI_NONE (//)
+%s: nothing known to clean\n
+;
+MSG_REMOVE (//)
+Re_move
+;
+MSG_CLI_DRY (//)
+%s: %ld file(s) to delete (%ld KB)\n
+;
+MSG_CLI_NOTFOUND (//)
+%s: not found\n
+;
+MSG_ERR_OPENBROWSER (//)
+C:OpenBrowser 1.1 or newer is needed\nto clean (it does the deleting).
+;
