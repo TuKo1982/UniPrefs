@@ -1,0 +1,11 @@
+; UniPrefs text module: opens an editor UniPrefs does not replace.
+; Hidden when the editor is not installed; delete this file to remove it.
+; Editor=: DropBox-Handler's installer puts DropBoxPrefs in SYS:Prefs, some systems have it in SYS:Prefs/Network.
+Name=DropBox
+Title=DropBox
+Editor=SYS:Prefs/DropBoxPrefs|SYS:Prefs/Network/DropBoxPrefs
+Categories=Network
+Version=0.4
+Author=Renaud Schweingruber
+BasedOn=DropBoxPrefs 1.0 (Renaud Schweingruber)
+Description=Opens DropBoxPrefs: the Dropbox account of DropBox-Handler.
