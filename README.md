@@ -60,7 +60,7 @@ This repository holds the SDK that builds UniPrefs modules, with the sources of 
   `Makefile` (`make` builds the module, `make check` checks it on the build machine; `make` in
   `examples/UniPrefs/` builds them all): `UniPrefs/` its About and Modules (`Updates`) pages, `ApolloOS/` the
   ApolloOS modules, `Other/` the modules of the author's own programs (DefBrowser, NetIfManager, NFS, SMB2,
-  Synergy, Wireless), `text/` DropBox, and `common/` the headers they share.
+  ScreenBar, Synergy, Wireless), `text/` DropBox, and `common/` the headers they share.
 - `include/`, `lib/`, `module.mk`, `templates/`, `tools/`: the SDK; how to write a module is in [SDK.md](SDK.md).
 
 Cross compiler: GCC 6.5 for m68k-amigaos (ApolloCrossDev) with libnix.

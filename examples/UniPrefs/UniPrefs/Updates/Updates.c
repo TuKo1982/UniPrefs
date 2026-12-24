@@ -420,6 +420,7 @@ int upd_core_target(const char *t)
     static const char *const core[] = { AP_PROG_TARGET, "Modules/About.module", "Modules/Updates.module",
                                         "Modules/DefBrowser.module", "Modules/DropBox.module", "Modules/Synergy.module",
                                         "Modules/NetIfManager.module", "Modules/NFS.module", "Modules/SMB2.module", "Modules/Wireless.module",
+                                        "Modules/ScreenBar.module",
                                         NULL };
     int i;
     size_t n = strlen(t);
@@ -1653,7 +1654,7 @@ static void ex(void)
 #endif
 
 static const Module mod = {
-    .name = "Updates", .title = "Modules", .version = "0.22", .kind = MK_ACTION,
+    .name = "Updates", .title = "Modules", .version = "0.23", .kind = MK_ACTION,
     .categories = AP_CATEGORY_GENERAL, .mflags = MF_NOICON,
     .page = PAGE(page), .wintitle = "Modules", .exit = EXIT(ex), .write = WRITE(write_repos),
 };
@@ -1661,4 +1662,4 @@ static const Module mod = {
 AP_INFO("Renaud Schweingruber",
         "-",
         "Lists the installed program and modules, installs newer or new ones from the latest release of a GitHub repository, and removes modules.")
-AP_MODULE(mod, Updates, "0.22 (09.12.2026)")
+AP_MODULE(mod, Updates, "0.23 (23.12.2026)")
