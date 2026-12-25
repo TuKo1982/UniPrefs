@@ -39,6 +39,10 @@
 
 /* extension, not in MorphOS: to the parent, when the width of a module has to change */
 #define MUIM_Screenbar_Relayout           (TAGBASE_SCREENBAR + 60)
+/* extension: the bar's one timer.  To a module: so many milliseconds went by; it does its
+** work when due and returns how long it can wait now, 0 = no need.  To the parent: ask again
+** now.  MUI 3.8's own timer handlers wake the program at each frame, however long their time */
+#define MUIM_Screenbar_Timer              (TAGBASE_SCREENBAR + 61)
 
 struct MUIP_Screenbar_BuildSettingsPanel { ULONG id; };
 struct MUIP_Screenbar_KnowsConfigItem    { ULONG id; ULONG cfgid; };
@@ -47,6 +51,7 @@ struct MUIP_Screenbar_DefaultConfigItem  { ULONG id; ULONG cfgid; };
 struct MUIP_Screenbar_Lock               { ULONG id; };
 struct MUIP_Screenbar_Unlock             { ULONG id; };
 struct MUIP_Screenbar_Signal             { ULONG id; };
+struct MUIP_Screenbar_Timer              { ULONG id; ULONG millis; };
 
 /* ScreenbarControl() tags, ti_Data = struct MUI_CustomClass *.
 ** mcc_Class->cl_ID must hold the module's name. */
