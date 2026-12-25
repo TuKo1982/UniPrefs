@@ -23,6 +23,7 @@ struct Entry
 };
 
 static struct Entry entries[MAXENTRIES];
+static struct Entry placement = { "", "Placement" };     /* not a module: the bar as a whole */
 static LONG entrycount;
 
 static struct MUI_CustomClass *pageclass, *panelclass;
@@ -60,6 +61,13 @@ static ULONG ItemValue(ULONG id)
 {
 	ULONG value = 0;
 
+	if (panelentry == &placement)
+	{
+		struct Item *i = FindItem(id);
+
+		if (i) return i->value;
+		return id == SBCFG_SPACING ? SBCFG_SPACING_DEFAULT : id == SBCFG_FONT ? (ULONG)"" : 0;
+	}
 	if (panelentry) DoMethod(panelentry->obj, MUIM_GetConfigItem, id, &value);
 	return value;
 }
@@ -211,6 +219,50 @@ static struct Entry *Selected(void)
 	return e;
 }
 
+static void PlaceRow(Object *group, const char *label, Object *gadget, Object *shown, ULONG id, ULONG attr)
+{
+	DoMethod(group, OM_ADDMEMBER, MUI_MakeObject(MUIO_Label, (ULONG)label, MUIO_Label_DoubleFrame));
+	DoMethod(group, OM_ADDMEMBER, shown);
+	DoMethod(group, MUIM_Mccprefs_RegisterGadget, gadget, id, 3, NULL, attr, NULL);
+}
+
+static Object *PlacementPanel(void)
+{
+	static const char *const positions[] = { "Right", "Centre", "Left", NULL };
+	Object *group = NewObject(panelclass->mcc_Class, NULL, MUIA_Group_Columns, 2, TAG_DONE);
+	Object *position = MUI_MakeObject(MUIO_Cycle, NULL, (ULONG)positions);
+	Object *margin   = MUI_MakeObject(MUIO_Slider, NULL, 0, 200);
+	Object *spacing  = MUI_MakeObject(MUIO_Slider, NULL, 0, 40);
+	Object *shift    = MUI_MakeObject(MUIO_Slider, NULL, -8, 8);
+	Object *string   = MUI_NewObject(MUIC_String, MUIA_Frame, MUIV_Frame_String,
+	                                 MUIA_String_MaxLen, 80, MUIA_CycleChain, TRUE, TAG_DONE);
+	Object *font = string ? MUI_NewObject(MUIC_Popasl,
+		MUIA_Popasl_Type,       1,       /* ASL_FontRequest */
+		MUIA_Popstring_String,  string,
+		MUIA_Popstring_Button,  MUI_MakeObject(MUIO_PopButton, MUII_PopUp),
+		TAG_DONE) : NULL;
+
+	if (!group || !position || !margin || !spacing || !shift || !font)
+	{
+		if (position) MUI_DisposeObject(position);
+		if (margin) MUI_DisposeObject(margin);
+		if (spacing) MUI_DisposeObject(spacing);
+		if (shift) MUI_DisposeObject(shift);
+		if (font) MUI_DisposeObject(font);
+		if (group) DisposeObject(group);
+		return NULL;
+	}
+	SetAttrs(string, MUIA_ShortHelp, (ULONG)"Empty: the font of the screen title", TAG_DONE);
+	PlaceRow(group, "Position", position, position, SBCFG_POSITION, MUIA_Cycle_Active);
+	PlaceRow(group, "Distance to the edge", margin, margin, SBCFG_MARGIN, MUIA_Numeric_Value);
+	PlaceRow(group, "Between modules", spacing, spacing, SBCFG_SPACING, MUIA_Numeric_Value);
+	PlaceRow(group, "Move down", shift, shift, SBCFG_SHIFT, MUIA_Numeric_Value);
+	PlaceRow(group, "Font (empty = title)", string, font, SBCFG_FONT, MUIA_String_Contents);
+	/* a font from the requester comes without a Return */
+	DoMethod(font, MUIM_Notify, MUIA_Popasl_Active, FALSE, group, 1, MUIM_Panel_Collect);
+	return group;
+}
+
 static void ShowPanel(void)
 {
 	struct Entry *e = Selected();
@@ -219,7 +271,12 @@ static void ShowPanel(void)
 	if (e && e == panelentry) return;
 	CollectPanel();
 	DropPanel();
-	if (e && e->obj)
+	if (e == &placement)
+	{
+		panelentry = e;
+		new = PlacementPanel();
+	}
+	else if (e && e->obj)
 	{
 		panelentry = e;
 		new = (Object *)DoMethod(e->obj, MUIM_Screenbar_BuildSettingsPanel);
@@ -261,7 +318,7 @@ static LONG DisplayEntry(register struct Hook *hook __asm("a0"),
 	char **a = array;
 	struct Entry *e = entry;
 
-	a[0] = e->on ? "On" : "Off";
+	a[0] = e == &placement ? "" : e->on ? "On" : "Off";
 	a[1] = e->title;
 	return 0;
 }
@@ -296,7 +353,7 @@ static void FillList(void)
 {
 	struct Entry *e = Selected();
 	char active[NAMELEN];
-	LONG i, on, pos = 0;
+	LONG i, on, pos = 0;                 /* 0 = Placement */
 
 	strcpy(active, e ? e->file : "");
 	DropPanel();
@@ -304,6 +361,7 @@ static void FillList(void)
 	DoMethod(pagelist, MUIM_List_Clear);
 	CloseEntries();
 
+	DoMethod(pagelist, MUIM_List_InsertSingle, &placement, MUIV_List_Insert_Bottom);
 	for (i = 0; i < wantcount; i++) AddEntry(wantlist[i]);
 	on = entrycount;
 	ForEachModuleFile(AddEntry);
@@ -311,7 +369,7 @@ static void FillList(void)
 	{
 		/* a module that does not load goes off */
 		if (i < on) entries[i].on = OpenEntry(&entries[i]);
-		if (!Stricmp((APTR)entries[i].file, (APTR)active)) pos = i;
+		if (!Stricmp((APTR)entries[i].file, (APTR)active)) pos = i + 1;
 		DoMethod(pagelist, MUIM_List_InsertSingle, &entries[i], MUIV_List_Insert_Bottom);
 	}
 	SetAttrs(pagelist, MUIA_List_Quiet, FALSE, MUIA_List_Active, pos, TAG_DONE);
@@ -339,7 +397,7 @@ static void ToggleEntry(void)
 {
 	struct Entry *e = Selected();
 
-	if (!e) return;
+	if (!e || e == &placement) return;
 	CollectPanel();
 	DropPanel();
 	if (e->on)
@@ -359,7 +417,7 @@ static void MoveEntry(LONG by)
 
 	GetAttr(MUIA_List_Active, pagelist, (ULONG *)&pos);
 	GetAttr(MUIA_List_Entries, pagelist, (ULONG *)&count);
-	if (pos < 0 || pos + by < 0 || pos + by >= count) return;
+	if (pos < 1 || pos + by < 1 || pos + by >= count) return;
 	DoMethod(pagelist, MUIM_List_Exchange, pos, pos + by);
 	SetAttrs(pagelist, MUIA_List_Active, pos + by, TAG_DONE);
 	ApplyList();

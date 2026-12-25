@@ -44,6 +44,14 @@
 ** now.  MUI 3.8's own timer handlers wake the program at each frame, however long their time */
 #define MUIM_Screenbar_Timer              (TAGBASE_SCREENBAR + 61)
 
+/* extension: settings of the bar as a whole; a module may read them like its own */
+#define SBCFG_POSITION  0x7e5b8001   /* 0 right, 1 centre, 2 left */
+#define SBCFG_MARGIN    0x7e5b8002   /* pixels to that edge */
+#define SBCFG_SPACING   0x7e5b8003   /* pixels between two modules */
+#define SBCFG_SHIFT     0x7e5b8004   /* pixels down, may be negative */
+#define SBCFG_FONT      0x7e5bc005   /* "name/size", "" = the title's */
+#define SBCFG_SPACING_DEFAULT 12
+
 struct MUIP_Screenbar_BuildSettingsPanel { ULONG id; };
 struct MUIP_Screenbar_KnowsConfigItem    { ULONG id; ULONG cfgid; };
 struct MUIP_Screenbar_DefaultConfigItem  { ULONG id; ULONG cfgid; };
