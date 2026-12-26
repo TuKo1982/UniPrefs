@@ -27,7 +27,7 @@ static struct Entry placement = { "", "Placement" };     /* not a module: the ba
 static LONG entrycount;
 
 static struct MUI_CustomClass *pageclass, *panelclass;
-static Object *pagelist, *panelbox, *panel, *runtext;
+static Object *pagelist, *panelbox, *panel, *runtext, *togglebutton, *upbutton, *downbutton;
 static struct Entry *panelentry;     /* whose panel is being built or shown */
 static struct ScreenbarPort *pageport;
 static struct Buffer pagestart, pagetext;
@@ -348,6 +348,18 @@ static void CloseEntries(void)
 	entrycount = 0;
 }
 
+/* a button that would do nothing is ghosted: Placement stays the first line */
+static void ShowButtons(void)
+{
+	LONG pos = MUIV_List_Active_Off, count = 0;
+
+	GetAttr(MUIA_List_Active, pagelist, (ULONG *)&pos);
+	GetAttr(MUIA_List_Entries, pagelist, (ULONG *)&count);
+	SetAttrs(togglebutton, MUIA_Disabled, pos < 1, TAG_DONE);
+	SetAttrs(upbutton,     MUIA_Disabled, pos < 2, TAG_DONE);
+	SetAttrs(downbutton,   MUIA_Disabled, pos < 1 || pos >= count - 1, TAG_DONE);
+}
+
 /* the list as the settings say; the same module stays selected */
 static void FillList(void)
 {
@@ -374,6 +386,7 @@ static void FillList(void)
 	}
 	SetAttrs(pagelist, MUIA_List_Quiet, FALSE, MUIA_List_Active, pos, TAG_DONE);
 	ShowPanel();
+	ShowButtons();
 }
 
 /* the list says which modules and in what order */
@@ -420,6 +433,7 @@ static void MoveEntry(LONG by)
 	if (pos < 1 || pos + by < 1 || pos + by >= count) return;
 	DoMethod(pagelist, MUIM_List_Exchange, pos, pos + by);
 	SetAttrs(pagelist, MUIA_List_Active, pos + by, TAG_DONE);
+	ShowButtons();
 	ApplyList();
 }
 
@@ -558,7 +572,7 @@ static ULONG PageDispatcher(register struct IClass *cl __asm("a0"),
 		case MUIM_Page_Toggle: ToggleEntry();  return 0;
 		case MUIM_Page_Up:     MoveEntry(-1);  return 0;
 		case MUIM_Page_Down:   MoveEntry(1);   return 0;
-		case MUIM_Page_Select: ShowPanel();    return 0;
+		case MUIM_Page_Select: ShowPanel(); ShowButtons(); return 0;
 	}
 	return DoSuperMethodA(c, o, m);
 }
@@ -628,9 +642,9 @@ static Object *PageNew(void)
 	LoadConfig();
 	PageNewStart();
 
-	toggle = PageButton("On / Off", "Puts the module on the bar or takes it off");
-	up     = PageButton("Up", "Moves the module to the left");
-	down   = PageButton("Down", "Moves the module to the right");
+	togglebutton = toggle = PageButton("On / Off", "Puts the module on the bar or takes it off");
+	upbutton     = up     = PageButton("Up", "Moves the module to the left");
+	downbutton   = down   = PageButton("Down", "Moves the module to the right");
 
 	/* MUI disposes of all children, given or not, when one is missing */
 	page = NewObject(pageclass->mcc_Class, NULL,
