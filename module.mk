@@ -35,7 +35,7 @@ HOSTCC  ?= cc
 AP_INC  := $(UNIPREFS_SDK)/include
 AP_HOSTSRC ?= $(UNIPREFS_SDK)/tools
 
-AP_CFLAGS ?= -O2 -Wall -Wno-pointer-sign -Wno-missing-field-initializers -fomit-frame-pointer
+AP_CFLAGS ?= -O2 -Wall -Wno-pointer-sign -Wno-missing-field-initializers -fomit-frame-pointer -fno-double-indirect
 AP_INCFLAGS := $(addprefix -I,$(AP_INCS))
 AP_MODCFLAGS := $(AP_CPU) -noixemul -fno-common -DAP_PLUGIN -I$(AP_INC) $(AP_INCFLAGS) $(AP_CFLAGS)
 AP_MODULES := $(addprefix $(AP_OUT)/,$(addsuffix .module,$(MODULES)))

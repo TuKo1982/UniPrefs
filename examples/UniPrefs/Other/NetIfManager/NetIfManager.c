@@ -1006,7 +1006,7 @@ static const char *write_none(Page *p, int archive)
 #endif
 
 static const Module mod = {
-    .name = "NetIfManager", .title = "Interfaces", .version = "0.8", .kind = MK_ACTION,
+    .name = "NetIfManager", .title = "Interfaces", .version = "0.9", .kind = MK_ACTION,
     .editor = "SYS:Prefs/Network/NetIfManager",
     .categories = AP_CATEGORY_NETWORK,
     .page = PAGE(page), .wintitle = "NetIfManager - Network Interfaces", .after = AFTER(after),
@@ -1017,4 +1017,4 @@ AP_INFO("Renaud Schweingruber",
         "NetIfManager " NIM_VERSION " and EditInterface " EIF_VERSION " (Renaud Schweingruber)",
         "The network interfaces Roadshow starts: adds and removes the files of DEVS:NetInterfaces, edits them with "
         "EditInterface built in (device, IP, gateway, DNS).")
-AP_MODULE(mod, NetIfManager, "0.8 (17.12.2026)")
+AP_MODULE(mod, NetIfManager, "0.9 (27.12.2026)")

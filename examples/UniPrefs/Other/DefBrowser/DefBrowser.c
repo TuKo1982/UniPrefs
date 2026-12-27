@@ -690,7 +690,7 @@ static void ex(void)
 #endif
 
 static Module mod = {
-    .name = "DefBrowser", .title = "Browser", .version = "0.12", .kind = MK_ACTION,
+    .name = "DefBrowser", .title = "Browser", .version = "0.13", .kind = MK_ACTION,
     .editor = DB_EDITOR,
     .categories = AP_CATEGORY_NETWORK,
     .page = PAGE(page), .wintitle = "DefBrowser", .after = AFTER(after), .exit = EXIT(ex),
@@ -715,4 +715,4 @@ static void db_where(void)
 AP_INFO("Renaud Schweingruber",
         "DefBrowser 1.5 (Renaud Schweingruber)",
         "The default web browser: chooses which installed browser OpenURL, DefIcons and MIME use, and cleans a browser's cache, cookies, history, passwords, downloads, logs and old versions.")
-AP_MODULE(mod, DefBrowser, "0.12 (13.12.2026)")
+AP_MODULE(mod, DefBrowser, "0.13 (27.12.2026)")

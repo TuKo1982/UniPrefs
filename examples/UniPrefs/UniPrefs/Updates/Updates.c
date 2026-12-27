@@ -1654,7 +1654,7 @@ static void ex(void)
 #endif
 
 static const Module mod = {
-    .name = "Updates", .title = "Modules", .version = "0.23", .kind = MK_ACTION,
+    .name = "Updates", .title = "Modules", .version = "0.24", .kind = MK_ACTION,
     .categories = AP_CATEGORY_GENERAL, .mflags = MF_NOICON,
     .page = PAGE(page), .wintitle = "Modules", .exit = EXIT(ex), .write = WRITE(write_repos),
 };
@@ -1662,4 +1662,4 @@ static const Module mod = {
 AP_INFO("Renaud Schweingruber",
         "-",
         "Lists the installed program and modules, installs newer or new ones from the latest release of a GitHub repository, and removes modules.")
-AP_MODULE(mod, Updates, "0.23 (23.12.2026)")
+AP_MODULE(mod, Updates, "0.24 (27.12.2026)")
