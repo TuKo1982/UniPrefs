@@ -143,7 +143,7 @@ MSG_CLEAN_DO (//)
 _Delete
 ;
 MSG_CLEAN_NODB (//)
-DefBrowser does not know where %s keeps\nits cache, cookies, history, passwords,\ndownloads, logs and old versions.
+DefBrowser does not know where %s keeps\nits cache, cookies, history, passwords,\ndownloads, logs, old versions and settings.
 ;
 MSG_CLEAN_RUNNING (//)
 Quit %s first:\nit writes these files again when it quits.
@@ -155,7 +155,7 @@ MSG_CLEAN_FAILED (//)
 %ld file(s) deleted (%ld KB),\n%ld could not be deleted.
 ;
 MSG_CLEANALL_ASK (//)
-Delete the cache, cookies, history, saved passwords,\nlogs and old program versions of every browser\nfound? Downloaded files are kept.
+Delete the cache, cookies, history, saved passwords,\nlogs and old program versions of every browser\nfound? Downloaded files and settings are kept.
 ;
 MSG_CLI_DONE (//)
 %s: %ld file(s) deleted (%ld KB)\n
@@ -192,4 +192,7 @@ Logs
 ;
 MSG_CLEAN_OLD (//)
 Old program versions
+;
+MSG_CLEAN_PREFS (//)
+Settings (as a first start)
 ;

@@ -15,8 +15,9 @@
 ;   FileURL  how a local file is given: triple = file:///Vol:dir/f,
 ;            localhost = file://localhost/Vol:dir/f, path = Vol:dir/f
 ;
-; Clean (cache, cookies, history, passwords, downloads, logs, old versions)
-;   Cache, Cookies, History, Passwords, Downloads, Logs, OldVersions
+; Clean (cache, cookies, history, passwords, downloads, logs, old versions,
+; settings)
+;   Cache, Cookies, History, Passwords, Downloads, Logs, OldVersions, Settings
 ;            what the Clean window and DefBrowser CLEARALL delete, '|'
 ;            separated: "name" = a file (or a drawer with all it holds),
 ;            "name/" = everything inside the drawer, "dir/pattern" = the
@@ -25,9 +26,12 @@
 ;            drawer, as does PROGDIR:; a name ending in ':' (an assign) is
 ;            emptied, never deleted. A drawer is never emptied when it is a
 ;            volume root, holds the browser, or is T:, ENV: or ENVARC:.
-;            Downloads (the downloaded files themselves) are deleted only
-;            when asked for by name, never by "Clean all" or CLEARALL.
-;   Keep     never deleted, even inside a cleaned drawer
+;            Downloads (the downloaded files themselves) and Settings (the
+;            browser's own preferences: it starts as the first time) are
+;            deleted only when asked for by name, never by "Clean all" or
+;            CLEARALL.
+;   Keep     never deleted, even inside a cleaned drawer, unless a selected
+;            kind names that very file
 ;   Prefs    reader of the browser's own preferences, giving %c (the cache
 ;            drawer), %d (the download drawer) and %k (the cookie files):
 ;            IBrowse, AWeb, NetSurf, Amelinium, AmiFire, Tachyon. An entry
@@ -61,6 +65,9 @@ Passwords = Passwords
 ; its download list "Downloads" names are deleted (user 2026-12-13). No log
 ; file, no old program kept.
 Downloads = <Downloads
+; IBrowse 3.0a: its settings are PROGDIR:IBrowse.prefs (the only prefs name
+; in the program, 2026-12-30).
+Settings = IBrowse.prefs
 
 ; ToFront: SCREENTOFRONT does not raise AWeb's window on the Workbench
 ; screen, WINDOWTOFRONT does (AWeb 3.6b8, 2026-11-22).
@@ -83,6 +90,9 @@ Passwords = AWeb:AWeb.auth
 ; AWeb 3.6b8: downloads go to SAVE of its program settings (A-Downloads:,
 ; shared with other programs) and it keeps no list of them: no downloads
 ; cleaned (user 2026-12-13).
+; AWeb 3.6b8: settings in ENV:AWeb3 and ENVARC:AWeb3 (browser, gui,
+; network, program, nocookie; the drawers the program names, 2026-12-30).
+Settings = ENV:AWeb3/|ENVARC:AWeb3/
 
 ; The MUI build of NetSurf 3.11 has no ARexx port; other builds use NETSURF.
 ; A port that does not exist only makes OpenURL start the browser.
@@ -105,6 +115,8 @@ Cookies  = %k|Resources/Cookies
 ; when not set (2026-12-13).
 DownloadDir = PROGDIR:Downloads
 Downloads = %d/
+; No Settings: Resources/Options comes in NetSurf's archive (theme, CA
+; bundle...), so deleting it is not a first start (2026-12-30).
 
 [Amelinium]
 Find    = Network/Amelinium/Amelinium|Internet/Amelinium/Amelinium|Amelinium/Amelinium
@@ -123,6 +135,11 @@ Passwords = passwords/
 ; Amelinium (2026-12-13): an update keeps the replaced program as <name>.old
 ; (its readme). Downloads ask where to save each time: no drawer to clean.
 OldVersions = #?.old
+; Amelinium 2.1.7 (2026-12-30): its settings file cache/prefs.txt (prefs.txt
+; next to the program in older versions) also holds the interface language
+; (lang=, written with home_url, win: and the rest; no lang line = the
+; language window at the next start). Named here, so the Keep above gives way.
+Settings = cache/prefs.txt|prefs.txt
 
 ; AmiFire 0.9.395 (2026-11-22): web addresses on the command line work; files
 ; from disk given on the command line were refused in every form ("Files from
@@ -147,6 +164,9 @@ Downloads = %d/
 Logs     = Log/
 OldVersions = AmiFire.old|AmiFire.000.old|Plugins/#?.old
 Keep     = Log/AmiFire.running|AmiFire.000
+; Settings: "Settings are saved in ENVARC:AmiFire.prefs" (the program), and
+; ENV:AmiFire.prefs (2026-12-30).
+Settings = ENV:AmiFire.prefs|ENVARC:AmiFire.prefs
 
 ; Voyager: values from OpenURL's own list, not checked on hardware.
 [Voyager]
@@ -187,3 +207,6 @@ Prefs    = Tachyon
 Downloads = %d/
 Logs     = Tachyon-debug.txt
 OldVersions = Tachyon.old
+; Tachyon 0.10: settings in PROGDIR:Tachyon.prefs, written by the program
+; (not in its archive) (2026-12-30).
+Settings = Tachyon.prefs

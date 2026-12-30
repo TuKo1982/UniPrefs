@@ -12,11 +12,13 @@ enum { FILEURL_TRIPLE = 0, FILEURL_LOCALHOST = 1, FILEURL_PATH = 2 };
 
 /* clean[] kinds: what the Clean window can delete; CLEAN_KEEP = never */
 enum { CLEAN_CACHE = 0, CLEAN_COOKIES = 1, CLEAN_HISTORY = 2, CLEAN_PASSWORDS = 3,
-       CLEAN_DOWNLOADS = 4, CLEAN_LOGS = 5, CLEAN_OLD = 6,
-       CLEAN_KEEP = 7, CLEAN_KINDS = 8 };
-#define CLEAN_DELETABLE 7   /* kinds 0..6 can be deleted */
-/* what a clean without named kinds deletes: all but the downloaded files */
-#define CLEAN_DEFAULT_MASK (((1UL << CLEAN_DELETABLE) - 1) & ~(1UL << CLEAN_DOWNLOADS))
+       CLEAN_DOWNLOADS = 4, CLEAN_LOGS = 5, CLEAN_OLD = 6, CLEAN_PREFS = 7,
+       CLEAN_KEEP = 8, CLEAN_KINDS = 9 };
+#define CLEAN_DELETABLE 8   /* kinds 0..7 can be deleted */
+/* what a clean without named kinds deletes: all but the downloaded files
+ * and the browser's own settings */
+#define CLEAN_DEFAULT_MASK (((1UL << CLEAN_DELETABLE) - 1) & ~(1UL << CLEAN_DOWNLOADS) & \
+                            ~(1UL << CLEAN_PREFS))
 
 struct BrowserDef {
     char name[BR_NAME_LEN];

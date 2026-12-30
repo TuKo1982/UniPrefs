@@ -63,6 +63,7 @@ int db_parse(const char *text, struct BrowserDef *defs, int max)
             else if (KEY("Downloads")) setfield(d->clean[CLEAN_DOWNLOADS], BR_FIND_LEN, vs, vl);
             else if (KEY("Logs"))    setfield(d->clean[CLEAN_LOGS], BR_FIND_LEN, vs, vl);
             else if (KEY("OldVersions")) setfield(d->clean[CLEAN_OLD], BR_FIND_LEN, vs, vl);
+            else if (KEY("Settings")) setfield(d->clean[CLEAN_PREFS], BR_FIND_LEN, vs, vl);
             else if (KEY("Keep"))    setfield(d->clean[CLEAN_KEEP], BR_FIND_LEN, vs, vl);
             else if (KEY("Prefs"))   setfield(d->prefs, BR_NAME_LEN, vs, vl);
             else if (KEY("CacheDir")) setfield(d->cachedir, BR_CMD_LEN, vs, vl);

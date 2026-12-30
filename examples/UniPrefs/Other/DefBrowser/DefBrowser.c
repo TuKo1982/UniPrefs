@@ -1,7 +1,7 @@
 /* DefBrowser - the default web browser: the page of DefBrowser 1.4, its own
  * sources underneath (modules/DefBrowser: the browser list, OpenURL,
  * DefIcons, MIME, the backups) and its catalog DefBrowser.catalog. Cleaning is
- * done by C:OpenBrowser 1.1's CLEAN, as DefBrowser 1.4 does it
+ * done by C:OpenBrowser 1.1's CLEAN (1.3 for the settings), as DefBrowser 1.6 does it
  * by its numbers (locale.c). Save/Use make the chosen browser the default,
  * as DefBrowser does, when something was changed on the page (MK_ACTION).
  */
@@ -339,7 +339,7 @@ static void clean_all(char *out, int size)
 
 /* the Clean window of the selected browser, as DefBrowser's */
 static const char *const kwords[CLEAN_DELETABLE] = { "CACHE", "COOKIES", "HISTORY", "PASSWORDS",
-                                                     "DOWNLOADS", "LOGS", "OLDVERSIONS" };
+                                                     "DOWNLOADS", "LOGS", "OLDVERSIONS", "SETTINGS" };
 static Object *cw, *cw_cm[CLEAN_DELETABLE];
 static unsigned long cw_files[CLEAN_DELETABLE];
 static int cw_row;
@@ -404,7 +404,7 @@ HOOK(clean_func)                         /* Clean...: the window of the selected
 {
     static const int labels[CLEAN_DELETABLE] = { MSG_CLEAN_CACHE, MSG_CLEAN_COOKIES, MSG_CLEAN_HISTORY,
                                                  MSG_CLEAN_PASSWORDS, MSG_CLEAN_DOWNLOADS, MSG_CLEAN_LOGS,
-                                                 MSG_CLEAN_OLD };
+                                                 MSG_CLEAN_OLD, MSG_CLEAN_PREFS };
     static char title[64], intro[128], txt[CLEAN_DELETABLE][64];
     LONG a = active_row(0), rc;
     const struct Row *r;
@@ -465,7 +465,7 @@ HOOK(clean_func)                         /* Clean...: the window of the selected
         End;
     if (!cw) { set(app, MUIA_Application_Sleep, FALSE); return 0; }
     for (k = 0; k < CLEAN_DELETABLE; k++) {
-        set(cw_cm[k], MUIA_Selected, cw_files[k] > 0 && k != CLEAN_DOWNLOADS);  /* downloads: by hand only */
+        set(cw_cm[k], MUIA_Selected, cw_files[k] > 0 && k != CLEAN_DOWNLOADS && k != CLEAN_PREFS);  /* downloads, settings: by hand only */
         set(cw_cm[k], MUIA_Disabled, cw_files[k] == 0);
     }
     DoMethod(app, OM_ADDMEMBER, (ULONG)cw);
@@ -690,7 +690,7 @@ static void ex(void)
 #endif
 
 static Module mod = {
-    .name = "DefBrowser", .title = "Browser", .version = "0.13", .kind = MK_ACTION,
+    .name = "DefBrowser", .title = "Browser", .version = "0.14", .kind = MK_ACTION,
     .editor = DB_EDITOR,
     .categories = AP_CATEGORY_NETWORK,
     .page = PAGE(page), .wintitle = "DefBrowser", .after = AFTER(after), .exit = EXIT(ex),
@@ -713,6 +713,6 @@ static void db_where(void)
 }
 
 AP_INFO("Renaud Schweingruber",
-        "DefBrowser 1.5 (Renaud Schweingruber)",
-        "The default web browser: chooses which installed browser OpenURL, DefIcons and MIME use, and cleans a browser's cache, cookies, history, passwords, downloads, logs and old versions.")
-AP_MODULE(mod, DefBrowser, "0.13 (27.12.2026)")
+        "DefBrowser 1.6 (Renaud Schweingruber)",
+        "The default web browser: chooses which installed browser OpenURL, DefIcons and MIME use, and cleans a browser's cache, cookies, history, passwords, downloads, logs, old versions and settings.")
+AP_MODULE(mod, DefBrowser, "0.14 (30.12.2026)")
