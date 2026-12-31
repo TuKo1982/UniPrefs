@@ -71,7 +71,7 @@ int reg_category_rank(const char *cat)
  * here (a module of another author) comes after these, by title */
 static const char *const known_mods[] = {
     /* the OS headings: not listed, by title inside each OS heading (user 24.11) */
-    /* System */ "ApolloSpecific", "coffinStartup", "Executive", "Trident", "XpkMaster",
+    /* System */ "ApolloSpecific", "LEDPrefs", "coffinStartup", "Executive", "Trident", "XpkMaster",
     /* Display */ "Picasso96Mode", "PVS", "PSI", "Wazp3D",
     /* Look & Feel */ "Birdie", "FullPalette", "MUI", "ReqAttack", "ReqChange", "ReqTools", "Themes", "TitleShadow", "TTFManager", "VisualPrefs",
     /* Menus & Desktop */ "MagicMenu", "MCP", "PopupMenu", "ToolsPrefs",
